@@ -1,5 +1,5 @@
 {
-  "lastUpdate": 1796356655848,
+  "lastUpdate": 1796446114865,
   "repoUrl": "https://github.com/getong/hydro",
   "entries": {
     "Benchmark": [
@@ -247031,6 +247031,214 @@
             "name": "paxos_bench",
             "value": 217900,
             "range": "± 638.75",
+            "unit": "ops/s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "Aanand Kainth",
+            "username": "akainth015",
+            "email": "aakainth@amazon.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "feb17d589f8d5e3a2a36d5abd8517b6b33294868",
+          "message": "docs: recommend modeling fallible components as Cluster (#3394)\n\nAdds a tip to *Thinking in Hydro*: model any component that can fail as\na `Cluster` rather than a `Process`. It uses Raft/Kafka brokers as the\nexample (`Cluster<Broker>` rather than `Process<LeaderBroker>`), since\nroles like leader are dynamic state within the cluster. It also notes\nthat `Process` fits single, non-fallible locations such as prototypes,\nclients and tests.",
+          "timestamp": "2026-12-04T22:10:47Z",
+          "url": "https://github.com/getong/hydro/commit/feb17d589f8d5e3a2a36d5abd8517b6b33294868"
+        },
+        "date": 1796446114813,
+        "tool": "cargo",
+        "benches": [
+          {
+            "name": "arithmetic/dfir_rs/compiled",
+            "value": 221662,
+            "range": "± 6934",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "arithmetic/dfir_rs/compiled_no_cheating",
+            "value": 3651964,
+            "range": "± 56907",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "arithmetic/dfir_rs/surface",
+            "value": 3946678,
+            "range": "± 41917",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "cross_join_multiset/100/100/dfir",
+            "value": 12431,
+            "range": "± 910",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "cross_join_multiset/3000/3000/dfir",
+            "value": 12029355,
+            "range": "± 955058",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "cross_join_multiset/30/30000/dfir",
+            "value": 1207956,
+            "range": "± 108948",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "cross_join_multiset/30000/30/dfir",
+            "value": 1154648,
+            "range": "± 128400",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "fan_in/dfir_rs/surface",
+            "value": 47313996,
+            "range": "± 960049",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "fan_out/dfir_rs/surface",
+            "value": 3600832,
+            "range": "± 29580",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "fork_join/dfir_rs/surface",
+            "value": 39531270,
+            "range": "± 707637",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "identity/dfir_rs/compiled",
+            "value": 3434896,
+            "range": "± 35509",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "identity/dfir_rs/surface",
+            "value": 3932224,
+            "range": "± 32640",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "dfir_rs_diamond",
+            "value": 38158333,
+            "range": "± 280361",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "micro/ops/identity",
+            "value": 6646,
+            "range": "± 96",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "micro/ops/unique",
+            "value": 21725,
+            "range": "± 193",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "micro/ops/map",
+            "value": 6676,
+            "range": "± 390",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "micro/ops/flat_map",
+            "value": 7206,
+            "range": "± 383",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "micro/ops/flat_map2",
+            "value": 458411,
+            "range": "± 6253",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "micro/ops/join",
+            "value": 53830,
+            "range": "± 515",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "micro/ops/difference",
+            "value": 46385,
+            "range": "± 725",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "micro/ops/union",
+            "value": 31086,
+            "range": "± 1336",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "micro/ops/tee",
+            "value": 5340,
+            "range": "± 88",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "micro/ops/fold",
+            "value": 1773,
+            "range": "± 49",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "micro/ops/sort",
+            "value": 81359,
+            "range": "± 936",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "micro/ops/crossjoin",
+            "value": 84114,
+            "range": "± 551",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "micro/ops/anti_join",
+            "value": 6378,
+            "range": "± 145",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "micro/ops/next_tick/small",
+            "value": 17863,
+            "range": "± 229",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "micro/ops/next_tick/big",
+            "value": 17972,
+            "range": "± 242",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "micro/ops/group_by",
+            "value": 5127,
+            "range": "± 81",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "paxos_bench",
+            "value": 278240,
+            "range": "± 2626.48",
+            "unit": "ops/s"
+          },
+          {
+            "name": "raft_bench",
+            "value": 1200204.8,
+            "range": "± 12655.74",
             "unit": "ops/s"
           }
         ]
