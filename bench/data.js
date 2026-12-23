@@ -1,6 +1,6 @@
 window.BENCHMARK_DATA = 
 {
-  "lastUpdate": 1797911892546,
+  "lastUpdate": 1797997959542,
   "repoUrl": "https://github.com/getong/hydro",
   "entries": {
     "Benchmark": [
@@ -251087,6 +251087,232 @@ window.BENCHMARK_DATA =
           {
             "name": "embedded/stream_client/tick_ack/embedded",
             "value": 43,
+            "range": "± 0",
+            "unit": "ns/iter"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "Shadaj Laddad",
+            "username": "shadaj",
+            "email": "shadaj@users.noreply.github.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "af9eb6646456e0f90828649c08f00f6141aa2da8",
+          "message": "fix(hydro_lang): make `spin_batch` a tick-level primitive so spin-driven ticks run in sim (#3350)\n\n## Problem\n\nIn the simulator, a tick driven by `spin` never ran. `Location::spin()`\nemitted a top-level\n`HydroSource::Spin`, lowered to the DFIR `spin()` operator in the fused\nasync graph. That\noperator reschedules itself on every DFIR tick, so the sim's async DFIR\nreported progress on\nevery scheduler step and the scheduler never reached the point of\nrunning ticks: a test that\nawaited the output of a `spin`-driven tick hung forever.\n\n## Fix\n\nInvert the primitive: `spin` is now `spin_batch(1).all_ticks()` rather\nthan `spin_batch` being\n`spin().batch(...)`.\n\n- **IR**: `HydroSource::Spin` is now located *in a tick*.\n`Tick::spin_batch` emits it directly in\nthe tick (followed by the `flat_map`/`map` for the batch size, now also\ninside the tick), and\n`Location::spin()` is `self.tick().spin_batch(q!(1)).all_ticks()`. The\n`batch_size` quoted\n  context of `spin_batch` follows the stream's new location\n(`OperatorContext<Tick<L>, Bounded>`); `q!(...)` callers are unaffected.\n- **Codegen**: new `DfirBuilder::spin` method. The default (production)\nlowering reuses\n`add_tick_source` to emit a root-level DFIR `spin()` windowed into the\ntick's loop with\n  `batch_eager()` — the same shape as before.\n- **Sim**: `SimBuilder::spin` installs a new `SpinHook` on the tick,\nwhich is always able to\ntrigger the tick, is choice-free, and releases exactly one `()` into the\ntick's graph through\na handoff channel on each execution. Ticks that are runnable before any\nasync DFIR has made\nprogress (i.e. spin ticks) now start in the scheduler's ready list\ninstead of waiting for\n  input that will never come.\n\n## Choice-free tick hooks no longer borrow a Bolero driver\n\n`run_hooks` previously entered `bolero ... borrow_with` even when every\nhook on the tick was\nchoice-free, which panics with `no scope set` in `deterministic` mode\n(where no entropy scope\nis deliberately installed). Added\n`TickInputHook::apply_only_decision(&mut self) -> bool`,\nwhich stages the single possible decision without a driver, implemented\nfor every tick-input\nhook; `run_hooks` resolves choice-free hooks through it and only borrows\na driver when some\nhook has a real choice. Release order is unchanged (hook order).\n\nThe same latent bug exists for `ObservationHook` and `InlineHook`; filed\nas #3349 and marked\nwith `TODO(#3349)` at the two call sites.\n\n## Tests / snapshots\n\n- New `sim_spin_drives_counter`: a tick with a `spin_batch(1)`-driven\ncounter (mutable singleton\n  via `by_mut`), awaiting counts 1..=100 under `deterministic`.\n- `compute_pi_ir` snapshots (stable and nightly) updated: `spin()` →\n`batch_eager()` into the\n  loop, with the `flat_map`/`map` now inside the tick.\n\nCo-authored-by: Infinity 🤖 <infinity@hydro.run>",
+          "timestamp": "2026-12-19T00:30:23Z",
+          "url": "https://github.com/getong/hydro/commit/af9eb6646456e0f90828649c08f00f6141aa2da8"
+        },
+        "date": 1797997959503,
+        "tool": "cargo",
+        "benches": [
+          {
+            "name": "arithmetic/dfir_rs/compiled",
+            "value": 519607,
+            "range": "± 1650",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "arithmetic/dfir_rs/compiled_no_cheating",
+            "value": 3375503,
+            "range": "± 113678",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "arithmetic/dfir_rs/surface",
+            "value": 3158739,
+            "range": "± 24198",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "cross_join_multiset/100/100/dfir",
+            "value": 5002,
+            "range": "± 17",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "cross_join_multiset/3000/3000/dfir",
+            "value": 2950864,
+            "range": "± 304592",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "cross_join_multiset/30/30000/dfir",
+            "value": 330140,
+            "range": "± 1872",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "cross_join_multiset/30000/30/dfir",
+            "value": 647658,
+            "range": "± 13882",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "fan_in/dfir_rs/surface",
+            "value": 43562700,
+            "range": "± 555729",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "fan_out/dfir_rs/surface",
+            "value": 2596560,
+            "range": "± 17124",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "fork_join/dfir_rs/surface",
+            "value": 12120468,
+            "range": "± 116271",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "identity/dfir_rs/compiled",
+            "value": 3111346,
+            "range": "± 5597",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "identity/dfir_rs/surface",
+            "value": 2728746,
+            "range": "± 15531",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "dfir_rs_diamond",
+            "value": 32848499,
+            "range": "± 294884",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "micro/ops/identity",
+            "value": 5637,
+            "range": "± 23",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "micro/ops/unique",
+            "value": 15538,
+            "range": "± 50",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "micro/ops/map",
+            "value": 5637,
+            "range": "± 35",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "micro/ops/flat_map",
+            "value": 5637,
+            "range": "± 26",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "micro/ops/flat_map2",
+            "value": 250222,
+            "range": "± 1410",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "micro/ops/join",
+            "value": 38761,
+            "range": "± 174",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "micro/ops/difference",
+            "value": 28445,
+            "range": "± 283",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "micro/ops/union",
+            "value": 11244,
+            "range": "± 162",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "micro/ops/tee",
+            "value": 5658,
+            "range": "± 29",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "micro/ops/fold",
+            "value": 1087,
+            "range": "± 61",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "micro/ops/sort",
+            "value": 57596,
+            "range": "± 211",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "micro/ops/crossjoin",
+            "value": 57589,
+            "range": "± 192",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "micro/ops/anti_join",
+            "value": 4784,
+            "range": "± 42",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "micro/ops/next_tick/small",
+            "value": 9975,
+            "range": "± 48",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "micro/ops/next_tick/big",
+            "value": 13752,
+            "range": "± 123",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "micro/ops/group_by",
+            "value": 3883,
+            "range": "± 93",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "paxos_bench",
+            "value": 386000,
+            "range": "± 2268.92",
+            "unit": "ops/s"
+          },
+          {
+            "name": "raft_bench",
+            "value": 1385945.6,
+            "range": "± 13553.04",
+            "unit": "ops/s"
+          },
+          {
+            "name": "embedded/stream_client/data/embedded",
+            "value": 58,
+            "range": "± 0",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "embedded/stream_client/tick_idle/embedded",
+            "value": 41,
+            "range": "± 0",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "embedded/stream_client/tick_ack/embedded",
+            "value": 47,
             "range": "± 0",
             "unit": "ns/iter"
           }
