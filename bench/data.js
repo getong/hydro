@@ -1,6 +1,6 @@
 window.BENCHMARK_DATA = 
 {
-  "lastUpdate": 1798602838144,
+  "lastUpdate": 1798689191615,
   "repoUrl": "https://github.com/getong/hydro",
   "entries": {
     "Benchmark": [
@@ -252883,6 +252883,232 @@ window.BENCHMARK_DATA =
           {
             "name": "embedded/stream_client/tick_ack/embedded",
             "value": 43,
+            "range": "± 0",
+            "unit": "ns/iter"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "Kostiantyn Dementiev",
+            "username": "konstde00",
+            "email": "68417998+konstde00@users.noreply.github.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "1186cf9b3521053c591f64fb1b5ba389a7cd5ce1",
+          "message": "fix(hydro_lang): evaluate `init` once in the simulator lowering of a root-level `fold` (#3388)\n\nHi! Thanks for maintaining Hydro.\n\nCurrently the simulator lowering of a root-level unbounded `fold` emits\nthe initial value from `source_iter([(init)()])` and seeds the `scan`\nwith a second call of `init`. So with an `init` that returns a different\nvalue on each call, the singleton shows one initial value and then folds\ninputs into another (#3326).\n\nI took the first approach suggested in the issue. The fold is now one\n`chain() -> scan(init, acc)` pipeline, and a `source_iter([None])` makes\nthe `scan` emit its initial state on the first tick, so `init` runs\nonce. The production lowering (`fold_no_replay`) is unchanged.\n\nThe new sim test `sim_root_fold_evaluates_init_once` uses an `init` that\nreturns the address of a leaked allocation. On main one run saw the\nsnapshots `[139741327854704, 139741327658833]` after sending `1`, and\nthe second is not the first plus 1. The test fails on main and passes\nwith the change. On the main of 17 Nov `cargo nextest run -p hydro_lang\n--all-targets --features deploy,sim -E \"not binary(sim_fuzzer)\"` gave\n330 passed and `cargo nextest run -p hydro_test --lib` gave 70 passed,\nand clippy and nightly `fmt --check` were clean. I didn't run the\n`sim_fuzzer` tests.\n\nFixes #3326.\n\nThank you!\n\n---------\n\nCo-authored-by: Shadaj Laddad <shadaj@users.noreply.github.com>",
+          "timestamp": "2026-12-22T00:36:05Z",
+          "url": "https://github.com/getong/hydro/commit/1186cf9b3521053c591f64fb1b5ba389a7cd5ce1"
+        },
+        "date": 1798689191582,
+        "tool": "cargo",
+        "benches": [
+          {
+            "name": "arithmetic/dfir_rs/compiled",
+            "value": 517191,
+            "range": "± 2621",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "arithmetic/dfir_rs/compiled_no_cheating",
+            "value": 3355838,
+            "range": "± 50097",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "arithmetic/dfir_rs/surface",
+            "value": 3146875,
+            "range": "± 21013",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "cross_join_multiset/100/100/dfir",
+            "value": 4989,
+            "range": "± 42",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "cross_join_multiset/3000/3000/dfir",
+            "value": 2948944,
+            "range": "± 299959",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "cross_join_multiset/30/30000/dfir",
+            "value": 331090,
+            "range": "± 8623",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "cross_join_multiset/30000/30/dfir",
+            "value": 645580,
+            "range": "± 11734",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "fan_in/dfir_rs/surface",
+            "value": 43346699,
+            "range": "± 559699",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "fan_out/dfir_rs/surface",
+            "value": 2585409,
+            "range": "± 22135",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "fork_join/dfir_rs/surface",
+            "value": 11842257,
+            "range": "± 23731",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "identity/dfir_rs/compiled",
+            "value": 3102318,
+            "range": "± 20776",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "identity/dfir_rs/surface",
+            "value": 2720120,
+            "range": "± 13767",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "dfir_rs_diamond",
+            "value": 32396276,
+            "range": "± 560987",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "micro/ops/identity",
+            "value": 5613,
+            "range": "± 47",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "micro/ops/unique",
+            "value": 15479,
+            "range": "± 46",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "micro/ops/map",
+            "value": 5613,
+            "range": "± 21",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "micro/ops/flat_map",
+            "value": 5614,
+            "range": "± 53",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "micro/ops/flat_map2",
+            "value": 251333,
+            "range": "± 1765",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "micro/ops/join",
+            "value": 38661,
+            "range": "± 103",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "micro/ops/difference",
+            "value": 28325,
+            "range": "± 238",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "micro/ops/union",
+            "value": 11178,
+            "range": "± 138",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "micro/ops/tee",
+            "value": 5630,
+            "range": "± 28",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "micro/ops/fold",
+            "value": 1077,
+            "range": "± 59",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "micro/ops/sort",
+            "value": 57504,
+            "range": "± 281",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "micro/ops/crossjoin",
+            "value": 57389,
+            "range": "± 103",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "micro/ops/anti_join",
+            "value": 4868,
+            "range": "± 83",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "micro/ops/next_tick/small",
+            "value": 9927,
+            "range": "± 37",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "micro/ops/next_tick/big",
+            "value": 13666,
+            "range": "± 111",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "micro/ops/group_by",
+            "value": 3860,
+            "range": "± 47",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "paxos_bench",
+            "value": 388460,
+            "range": "± 4304.7",
+            "unit": "ops/s"
+          },
+          {
+            "name": "raft_bench",
+            "value": 1394764.8,
+            "range": "± 14918.91",
+            "unit": "ops/s"
+          },
+          {
+            "name": "embedded/stream_client/data/embedded",
+            "value": 56,
+            "range": "± 0",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "embedded/stream_client/tick_idle/embedded",
+            "value": 42,
+            "range": "± 0",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "embedded/stream_client/tick_ack/embedded",
+            "value": 45,
             "range": "± 0",
             "unit": "ns/iter"
           }
